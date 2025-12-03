@@ -22,7 +22,23 @@ def cesar_decipher(text, key):
         decrypted_text += decrypted_char
     
     return decrypted_text
+ # Ou
 
+def cesar_decipher(text, key):
+    return cesar_cipher(text,-key)
+
+# Fonction plus optimal prenant en compte les deux fonctions précédentes
+
+def cesar_cipher(text, key, cipher=True):
+
+    key=key if cipher else -key
+
+    crypted_text=""
+    for char in text:
+        crypted_char = chr((ord(char)+key) % 1_114_112)
+        crypted_text += crypted_char
+    
+    return crypted_text
 
 ##### ETAPE 3 Brute Force du Chiffrement de Cesar
 
